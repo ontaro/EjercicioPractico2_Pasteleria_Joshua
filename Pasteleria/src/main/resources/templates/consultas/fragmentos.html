@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <body>
+
+        <!-- Consulta derivada -->
+        <section th:fragment="consultaDerivada">
+
+            <div class="card h-100">
+
+                <div class="card-header text-center"
+                     th:text="#{consulta.derivada}">
+                </div>
+
+                <form th:action="@{/consultas/derivada}"
+                      method="get"
+                      class="d-flex flex-column flex-grow-1">
+
+                    <div class="card-body">
+
+                        <label class="form-label"
+                               th:text="#{campo.categoria}">
+                        </label>
+
+                        <select name="idCategoria"
+                                class="form-select"
+                                required>
+
+                            <option value=""
+                                    th:text="#{postre.seleccionarCategoria}">
+                            </option>
+
+                            <option th:each="categoria : ${categorias}"
+                                    th:value="${categoria.idCategoria}"
+                                    th:text="${categoria.nombre}"
+                                    th:selected="${categoria.idCategoria == idCategoria}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="card-footer text-center">
+
+                        <button type="submit"
+                                class="btn btn-pasteleria">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span th:text="#{consulta.ejecutar}"></span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- Consulta JPQL -->
+        <section th:fragment="consultaJPQL">
+
+            <div class="card h-100">
+
+                <div class="card-header text-center"
+                     th:text="#{consulta.jpql}">
+                </div>
+
+                <form th:action="@{/consultas/jpql}"
+                      method="get"
+                      class="d-flex flex-column flex-grow-1">
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+
+                            <label class="form-label"
+                                   th:text="#{consulta.minimo}">
+                            </label>
+
+                            <input type="number"
+                                   name="minimo"
+                                   class="form-control"
+                                   min="0"
+                                   step="0.01"
+                                   th:value="${minimo}"
+                                   required/>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label"
+                                   th:text="#{consulta.maximo}">
+                            </label>
+
+                            <input type="number"
+                                   name="maximo"
+                                   class="form-control"
+                                   min="0"
+                                   step="0.01"
+                                   th:value="${maximo}"
+                                   required/>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer text-center">
+
+                        <button type="submit"
+                                class="btn btn-pasteleria">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span th:text="#{consulta.ejecutar}"></span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- Tabla reutilizable de resultados -->
+        <section th:fragment="tablaResultados(resultados, titulo)">
+
+            <div class="card mt-4">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0" th:text="${titulo}"></h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div th:if="${!resultados.empty}"
+                         class="table-responsive">
+
+                        <table class="table table-striped table-hover">
+
+                            <thead class="table-pasteleria">
+
+                                <tr>
+                                    <th>#</th>
+                                    <th th:text="#{campo.nombre}"></th>
+                                    <th th:text="#{campo.categoria}"></th>
+                                    <th th:text="#{campo.precio}"></th>
+                                    <th th:text="#{campo.existencias}"></th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="postre, contador : ${resultados}">
+
+                                    <td th:text="${contador.count}"></td>
+
+                                    <td th:text="${postre.nombre}"></td>
+
+                                    <td th:text="${postre.categoriaPostre.nombre}"></td>
+
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(postre.precio, 1, 'POINT', 2, 'COMMA')}">
+                                    </td>
+
+                                    <td th:text="${postre.existencias}"></td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div th:if="${resultados.empty}"
+                         class="alert alert-warning text-center"
+                         th:text="#{consulta.vacio}">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Consulta SQL nativa -->
+        <section th:fragment="consultaNativa">
+
+            <div class="card">
+
+                <div class="card-header text-center"
+                     th:text="#{consulta.nativa}">
+                </div>
+
+                <form th:action="@{/consultas/reporte/ejecutar}"
+                      method="get">
+
+                    <div class="card-body text-center">
+
+                        <i class="fa-solid fa-chart-column fa-3x titulo-pasteleria mb-3">
+                        </i>
+
+                        <p th:text="#{consulta.reporte.descripcion}"></p>
+
+                    </div>
+
+                    <div class="card-footer text-center">
+
+                        <button type="submit"
+                                class="btn btn-pasteleria">
+
+                            <i class="fa-solid fa-chart-simple"></i>
+                            <span th:text="#{consulta.generarReporte}"></span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- Resultados del reporte de ventas -->
+        <section th:fragment="resultadosReporte">
+
+            <div class="card mt-4">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0"
+                        th:text="#{consulta.resultados}">
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div th:if="${!resultadosVentas.empty}"
+                         class="table-responsive">
+
+                        <table class="table table-striped table-hover">
+
+                            <thead class="table-pasteleria">
+
+                                <tr>
+                                    <th>#</th>
+                                    <th th:text="#{campo.nombre}"></th>
+                                    <th th:text="#{consulta.unidades}"></th>
+                                    <th th:text="#{consulta.total}"></th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="venta, contador : ${resultadosVentas}">
+
+                                    <td th:text="${contador.count}"></td>
+
+                                    <td th:text="${venta[0]}"></td>
+
+                                    <td th:text="${venta[1]}"></td>
+
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(venta[2], 1, 'POINT', 2, 'COMMA')}">
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div th:if="${resultadosVentas.empty}"
+                         class="alert alert-warning text-center"
+                         th:text="#{consulta.sinVentas}">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>

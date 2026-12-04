@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+
+            <h3 class="titulo-pasteleria mb-4">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span th:text="#{carrito.titulo}"></span>
+
+            </h3>
+
+            <div th:if="${exito != null}"
+                 class="alert alert-success"
+                 th:text="${exito}">
+            </div>
+
+            <div th:if="${error != null}"
+                 class="alert alert-danger"
+                 th:text="${error}">
+            </div>
+
+            <!-- Carrito vacío -->
+
+            <div th:if="${carrito.vacio}"
+                 class="card text-center">
+
+                <div class="card-body py-5">
+
+                    <i class="fa-solid fa-cart-shopping
+                       fa-4x titulo-pasteleria mb-3">
+                    </i>
+
+                    <h4 th:text="#{carrito.vacio}"></h4>
+
+                    <p th:text="#{carrito.vacio.descripcion}"></p>
+
+                    <a th:href="@{/postres/catalogo}"
+                       class="btn btn-pasteleria"
+                       th:text="#{inicio.catalogo}">
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Carrito con productos -->
+
+            <div th:unless="${carrito.vacio}">
+
+                <div class="row g-3">
+
+                    <div class="col-lg-8">
+
+                        <section th:replace="~{carrito/fragmentos
+                                 :: listadoCarrito}">
+                        </section>
+
+                    </div>
+
+                    <div class="col-lg-4">
+
+                        <section th:replace="~{carrito/fragmentos
+                                 :: resumenCarrito}">
+                        </section>
+
+                    </div>
+
+                </div>
+
+                <section th:replace="~{carrito/fragmentos
+                         :: vaciarCarrito}">
+                </section>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+
+</html>

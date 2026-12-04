@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <body>
+
+        <!-- Fragmento 1: Historial de pedidos -->
+
+        <section th:fragment="listadoPedidos">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h4 class="mb-0"
+                        th:text="#{pedido.historial}">
+                    </h4>
+                </div>
+
+                <div class="card-body">
+
+                    <div th:if="${!pedidos.empty}"
+                         class="table-responsive">
+
+                        <table class="table table-striped
+                               table-hover align-middle">
+
+                            <thead class="table-pasteleria">
+
+                                <tr>
+                                    <th th:text="#{pedido.numero}"></th>
+                                    <th th:text="#{pedido.fecha}"></th>
+                                    <th th:text="#{carrito.subtotal}"></th>
+                                    <th th:text="#{carrito.impuesto}"></th>
+                                    <th th:text="#{carrito.envio}"></th>
+                                    <th th:text="#{carrito.total}"></th>
+                                    <th th:text="#{pedido.estado}"></th>
+                                    <th th:text="#{campo.acciones}"></th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="pedido : ${pedidos}">
+
+                                    <td th:text="${pedido.idPedido}"></td>
+
+                                    <td th:text="${#temporals.format(
+                                        pedido.fecha, 'dd/MM/yyyy HH:mm')}">
+                                    </td>
+
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(
+                                        pedido.subtotal, 1, 'POINT', 2, 'COMMA')}">
+                                    </td>
+
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(
+                                        pedido.impuesto, 1, 'POINT', 2, 'COMMA')}">
+                                    </td>
+
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(
+                                        pedido.envio, 1, 'POINT', 2, 'COMMA')}">
+                                    </td>
+
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(
+                                        pedido.total, 1, 'POINT', 2, 'COMMA')}">
+                                    </td>
+
+                                    <td>
+
+                                        <span class="badge"
+                                              th:classappend="${pedido.estado.name() == 'Activo'}
+                                              ? 'bg-primary'
+                                              : (${pedido.estado.name() == 'Pagado'}
+                                              ? 'bg-success' : 'bg-danger')"
+                                              th:text="${pedido.estado}">
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <a th:href="@{/pedidos/detalle/{id}(id=${pedido.idPedido})}"
+                                           class="btn btn-pasteleria btn-sm">
+
+                                            <i class="fa-solid fa-eye"></i>
+                                            <span th:text="#{pedido.verDetalle}"></span>
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div th:if="${pedidos.empty}"
+                         class="alert alert-warning text-center"
+                         th:text="#{pedido.vacio}">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Fragmento 2: Detalle de productos -->
+
+        <section th:fragment="detallePedido">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h4 class="mb-0"
+                        th:text="#{pedido.productos}">
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-striped
+                               table-hover align-middle">
+
+                            <thead class="table-pasteleria">
+
+                                <tr>
+                                    <th>#</th>
+                                    <th th:text="#{campo.nombre}"></th>
+                                    <th th:text="#{pedido.precioUnitario}"></th>
+                                    <th th:text="#{carrito.cantidad}"></th>
+                                    <th th:text="#{carrito.subtotal}"></th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="detalle, contador : ${pedido.detalles}">
+
+                                    <td th:text="${contador.count}"></td>
+
+                                    <td th:text="${detalle.postre.nombre}"></td>
+
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(
+                                        detalle.precioHistorico, 1, 'POINT', 2, 'COMMA')}">
+                                    </td>
+
+                                    <td th:text="${detalle.cantidad}"></td>
+
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(
+                                        detalle.importeDetalle, 1, 'POINT', 2, 'COMMA')}">
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Fragmento 3: Resumen del pedido -->
+
+        <section th:fragment="resumenPedido">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h4 class="mb-0"
+                        th:text="#{pedido.resumen}">
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span th:text="#{pedido.numero}"></span>
+
+                        <strong th:text="${pedido.idPedido}"></strong>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span th:text="#{pedido.fecha}"></span>
+
+                        <span th:text="${#temporals.format(
+                              pedido.fecha, 'dd/MM/yyyy HH:mm')}">
+                        </span>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span th:text="#{pedido.estado}"></span>
+
+                        <strong th:text="${pedido.estado}"></strong>
+
+                    </div>
+
+                    <hr/>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span th:text="#{carrito.subtotal}"></span>
+
+                        <span th:text="'₡' + ${#numbers.formatDecimal(
+                              pedido.subtotal, 1, 'POINT', 2, 'COMMA')}">
+                        </span>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span th:text="#{carrito.impuesto}"></span>
+
+                        <span th:text="'₡' + ${#numbers.formatDecimal(
+                              pedido.impuesto, 1, 'POINT', 2, 'COMMA')}">
+                        </span>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span th:text="#{carrito.envio}"></span>
+
+                        <span th:text="'₡' + ${#numbers.formatDecimal(
+                              pedido.envio, 1, 'POINT', 2, 'COMMA')}">
+                        </span>
+
+                    </div>
+
+                    <hr/>
+
+                    <div class="d-flex justify-content-between">
+
+                        <h5 th:text="#{carrito.total}"></h5>
+
+                        <h5 class="titulo-pasteleria"
+                            th:text="'₡' + ${#numbers.formatDecimal(
+                            pedido.total, 1, 'POINT', 2, 'COMMA')}">
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>

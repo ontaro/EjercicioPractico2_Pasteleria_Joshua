@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+
+            <h2 class="titulo-pasteleria text-center mb-4"
+                th:text="#{consulta.titulo}">
+            </h2>
+
+            <div th:if="${error}"
+                 class="alert alert-danger"
+                 th:text="${error}">
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <section th:replace="~{consultas/fragmentos :: consultaDerivada}">
+                    </section>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <section th:replace="~{consultas/fragmentos :: consultaJPQL}">
+                    </section>
+
+                </div>
+
+            </div>
+
+            <!-- Resultados de la consulta derivada -->
+            <div th:if="${resultadosDerivada != null}">
+
+                <section th:replace="~{consultas/fragmentos :: tablaResultados(
+                         ${resultadosDerivada}, #{consulta.resultadosDerivada})}">
+                </section>
+
+            </div>
+
+            <!-- Resultados de la consulta JPQL -->
+            <div th:if="${resultadosJPQL != null}">
+
+                <section th:replace="~{consultas/fragmentos :: tablaResultados(
+                         ${resultadosJPQL}, #{consulta.resultadosJPQL})}">
+                </section>
+
+            </div>
+
+            <!-- Acceso al reporte administrativo -->
+            <div class="text-center mt-4"
+                 sec:authorize="hasRole('ADMIN')">
+
+                <a th:href="@{/consultas/reporte}"
+                   class="btn btn-rosa">
+
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span th:text="#{consulta.nativa}"></span>
+
+                </a>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+
+</html>

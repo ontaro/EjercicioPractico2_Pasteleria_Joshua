@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+
+            <div th:if="${exito}"
+                 class="alert alert-success"
+                 th:text="${exito}">
+            </div>
+
+            <div th:if="${error}"
+                 class="alert alert-danger"
+                 th:text="${error}">
+            </div>
+
+            <div class="row mb-3 align-items-center">
+
+                <div class="col-md-8">
+
+                    <section th:replace="~{postres/fragmentos :: agregarPostre}">
+                    </section>
+
+                </div>
+
+                <div class="col-md-4 text-end">
+
+                    <h5>
+                        <span th:text="#{postre.total}"></span>
+                        <span th:text="${totalPostres}"></span>
+                    </h5>
+
+                </div>
+
+            </div>
+
+            <section th:replace="~{postres/fragmentos :: listadoPostres}">
+            </section>
+
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+
+</html>

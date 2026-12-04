@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <body>
+
+        <section th:fragment="formularioRegistro">
+
+            <div class="card">
+
+                <div class="card-header text-center">
+                    <h4 class="mb-0">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span th:text="#{registro.titulo}"></span>
+                    </h4>
+                </div>
+
+                <form th:action="@{/registro/guardar}"
+                      th:object="${registro}"
+                      method="post">
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+                            <label class="form-label"
+                                   th:text="#{registro.username}">
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{username}"
+                                   maxlength="30"
+                                   required/>
+
+                            <div class="text-danger"
+                                 th:errors="*{username}">
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"
+                                       th:text="#{campo.nombre}">
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       th:field="*{nombre}"
+                                       maxlength="40"
+                                       required/>
+
+                                <div class="text-danger"
+                                     th:errors="*{nombre}">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"
+                                       th:text="#{registro.apellidos}">
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       th:field="*{apellidos}"
+                                       maxlength="60"
+                                       required/>
+
+                                <div class="text-danger"
+                                     th:errors="*{apellidos}">
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label"
+                                   th:text="#{registro.correo}">
+                            </label>
+
+                            <input type="email"
+                                   class="form-control"
+                                   th:field="*{correo}"
+                                   maxlength="75"
+                                   required/>
+
+                            <div class="text-danger"
+                                 th:errors="*{correo}">
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"
+                                       th:text="#{registro.password}">
+                                </label>
+
+                                <input type="password"
+                                       class="form-control"
+                                       name="password"
+                                       minlength="8"
+                                       maxlength="64"
+                                       autocomplete="new-password"
+                                       required/>
+
+                                <div class="text-danger"
+                                     th:errors="*{password}">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"
+                                       th:text="#{registro.confirmarPassword}">
+                                </label>
+
+                                <input type="password"
+                                       class="form-control"
+                                       name="confirmarPassword"
+                                       autocomplete="new-password"
+                                       required/>
+
+                                <div class="text-danger"
+                                     th:errors="*{confirmarPassword}">
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="alert alert-info mb-0"
+                             th:text="#{registro.informacion}">
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer d-flex
+                         justify-content-between">
+
+                        <a th:href="@{/login}"
+                           class="btn btn-secondary">
+
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span th:text="#{accion.regresar}"></span>
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-pasteleria">
+
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span th:text="#{registro.crearCuenta}"></span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>

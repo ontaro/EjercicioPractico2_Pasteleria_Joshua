@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+
+            <div class="text-center mb-4">
+
+                <h2 class="titulo-pasteleria"
+                    th:text="#{catalogo.titulo}">
+                </h2>
+
+                <p th:text="#{catalogo.descripcion}"></p>
+
+            </div>
+
+            <section th:replace="~{postres/fragmentos :: catalogoPostres}">
+            </section>
+
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+
+</html>

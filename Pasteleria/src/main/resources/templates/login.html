@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card">
+
+                        <div class="card-header text-center">
+
+                            <h4 class="mb-0"
+                                th:text="#{login.titulo}">
+                            </h4>
+
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <div class="text-center mb-4">
+
+                                <i class="fa-solid fa-circle-user fa-4x titulo-pasteleria">
+                                </i>
+
+                            </div>
+
+                            <!-- Mensajes de registro y activación -->
+
+                            <div th:if="${exito != null}"
+                                 class="alert alert-success"
+                                 th:text="${exito}">
+                            </div>
+
+                            <div th:if="${error != null}"
+                                 class="alert alert-danger"
+                                 th:text="${error}">
+                            </div>
+
+                            <!-- Mensajes de Spring Security -->
+
+                            <div th:if="${param.error}"
+                                 class="alert alert-danger"
+                                 th:text="#{login.error}">
+                            </div>
+
+                            <div th:if="${param.logout}"
+                                 class="alert alert-success"
+                                 th:text="#{login.logout}">
+                            </div>
+
+                            <form th:action="@{/login}" method="post">
+
+                                <div class="mb-3">
+
+                                    <label for="username"
+                                           class="form-label"
+                                           th:text="#{login.usuario}">
+                                    </label>
+
+                                    <input type="text"
+                                           id="username"
+                                           name="username"
+                                           class="form-control"
+                                           required
+                                           autofocus/>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="password"
+                                           class="form-label"
+                                           th:text="#{login.clave}">
+                                    </label>
+
+                                    <input type="password"
+                                           id="password"
+                                           name="password"
+                                           class="form-control"
+                                           required/>
+
+                                </div>
+
+                                <div class="d-grid">
+
+                                    <button type="submit"
+                                            class="btn btn-pasteleria">
+
+                                        <i class="fa-solid fa-right-to-bracket"></i>
+
+                                        <span th:text="#{menu.login}"></span>
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                        <div class="card-footer text-center">
+
+                            <p class="mb-2"
+                               th:text="#{login.sinCuenta}">
+                            </p>
+
+                            <a th:href="@{/registro/nuevo}"
+                               class="btn btn-rosa"
+                               th:text="#{menu.registro}">
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+
+</html>

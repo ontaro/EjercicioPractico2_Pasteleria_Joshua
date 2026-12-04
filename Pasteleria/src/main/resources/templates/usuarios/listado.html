@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+
+            <div th:if="${exito != null}"
+                 class="alert alert-success"
+                 th:text="${exito}">
+            </div>
+
+            <div th:if="${error != null}"
+                 class="alert alert-danger"
+                 th:text="${error}">
+            </div>
+
+            <div class="row mb-3 align-items-center">
+
+                <div class="col-md-8">
+
+                    <h3 class="titulo-pasteleria">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <span th:text="#{usuario.administracion}"></span>
+
+                    </h3>
+
+                </div>
+
+                <div class="col-md-4 text-end">
+
+                    <strong th:text="#{usuario.total}"></strong>
+
+                    <span th:text="${totalUsuarios}"></span>
+
+                </div>
+
+            </div>
+
+            <section th:replace="~{usuarios/fragmentos
+                     :: listadoUsuarios}">
+            </section>
+
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+
+</html>

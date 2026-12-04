@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <body>
+
+        <!-- Fragmento 1: Productos del carrito -->
+
+        <section th:fragment="listadoCarrito">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h4 class="mb-0"
+                        th:text="#{carrito.productos}">
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-striped
+                               table-hover align-middle">
+
+                            <thead class="table-pasteleria">
+
+                                <tr>
+                                    <th>#</th>
+                                    <th th:text="#{campo.nombre}"></th>
+                                    <th th:text="#{campo.precio}"></th>
+                                    <th th:text="#{carrito.cantidad}"></th>
+                                    <th th:text="#{carrito.subtotal}"></th>
+                                    <th th:text="#{campo.acciones}"></th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="item, contador : ${carrito.items}">
+
+                                    <td th:text="${contador.count}"></td>
+
+                                    <td th:text="${item.nombre}"></td>
+
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(
+                                        item.precio, 1, 'POINT', 2, 'COMMA')}">
+                                    </td>
+
+                                    <td>
+
+                                        <form th:action="@{/carrito/actualizar}"
+                                              method="post"
+                                              class="d-flex gap-2">
+
+                                            <input type="hidden"
+                                                   name="idPostre"
+                                                   th:value="${item.idPostre}"/>
+
+                                            <input type="number"
+                                                   name="cantidad"
+                                                   class="form-control form-control-sm"
+                                                   style="width: 80px;"
+                                                   th:value="${item.cantidad}"
+                                                   min="1"
+                                                   step="1"
+                                                   required/>
+
+                                            <button type="submit"
+                                                    class="btn btn-warning btn-sm"
+                                                    th:title="#{carrito.actualizar}">
+
+                                                <i class="fa-solid fa-rotate"></i>
+
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(
+                                        item.subtotal, 1, 'POINT', 2, 'COMMA')}">
+                                    </td>
+
+                                    <td>
+
+                                        <form th:action="@{/carrito/eliminar/{id}
+                                              (id=${item.idPostre})}"
+                                              method="post">
+
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm"
+                                                    th:title="#{accion.eliminar}">
+
+                                                <i class="fa-solid fa-trash"></i>
+
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer d-flex
+                     justify-content-between">
+
+                    <a th:href="@{/postres/catalogo}"
+                       class="btn btn-secondary">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span th:text="#{carrito.seguirComprando}"></span>
+
+                    </a>
+
+                    <button type="button"
+                            class="btn btn-danger"
+                            data-bs-toggle="modal"
+                            data-bs-target="#vaciarCarrito">
+
+                        <i class="fa-solid fa-trash"></i>
+                        <span th:text="#{carrito.vaciar}"></span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Fragmento 2: Resumen de compra -->
+
+        <section th:fragment="resumenCarrito">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h4 class="mb-0"
+                        th:text="#{carrito.resumen}">
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span th:text="#{carrito.articulos}"></span>
+
+                        <span th:text="${carrito.totalArticulos}"></span>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span th:text="#{carrito.subtotal}"></span>
+
+                        <span th:text="'₡' + ${#numbers.formatDecimal(
+                              carrito.subtotal, 1, 'POINT', 2, 'COMMA')}">
+                        </span>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span th:text="#{carrito.impuesto}"></span>
+
+                        <span th:text="'₡' + ${#numbers.formatDecimal(
+                              carrito.impuesto, 1, 'POINT', 2, 'COMMA')}">
+                        </span>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span th:text="#{carrito.envio}"></span>
+
+                        <span th:text="'₡' + ${#numbers.formatDecimal(
+                              carrito.envio, 1, 'POINT', 2, 'COMMA')}">
+                        </span>
+
+                    </div>
+
+                    <hr/>
+
+                    <div class="d-flex justify-content-between">
+
+                        <h5 th:text="#{carrito.total}"></h5>
+
+                        <h5 class="titulo-pasteleria"
+                            th:text="'₡' + ${#numbers.formatDecimal(
+                            carrito.total, 1, 'POINT', 2, 'COMMA')}">
+                        </h5>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer">
+
+                    <form th:action="@{/pedidos/confirmar}"
+                          method="post">
+
+                        <button type="submit"
+                                class="btn btn-pasteleria w-100">
+
+                            <i class="fa-solid fa-check"></i>
+                            <span th:text="#{carrito.confirmarPedido}"></span>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Fragmento 3: Modal para vaciar carrito -->
+
+        <section th:fragment="vaciarCarrito">
+
+            <div class="modal fade"
+                 id="vaciarCarrito"
+                 tabindex="-1">
+
+                <div class="modal-dialog modal-dialog-centered">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h5 class="modal-title"
+                                th:text="#{carrito.vaciar}">
+                            </h5>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal">
+                            </button>
+
+                        </div>
+
+                        <div class="modal-body">
+
+                            <p th:text="#{carrito.confirmarVaciar}"></p>
+
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal"
+                                    th:text="#{accion.cancelar}">
+                            </button>
+
+                            <form th:action="@{/carrito/vaciar}"
+                                  method="post">
+
+                                <button type="submit"
+                                        class="btn btn-danger"
+                                        th:text="#{carrito.vaciar}">
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>

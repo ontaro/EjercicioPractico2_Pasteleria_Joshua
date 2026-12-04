@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+
+            <div th:if="${exito != null}"
+                 class="alert alert-success"
+                 th:text="${exito}">
+            </div>
+
+            <div th:if="${error != null}"
+                 class="alert alert-danger"
+                 th:text="${error}">
+            </div>
+
+            <h3 class="titulo-pasteleria mb-4">
+
+                <i class="fa-solid fa-receipt"></i>
+
+                <span th:text="#{pedido.detalle}"></span>
+
+                #<span th:text="${pedido.idPedido}"></span>
+
+            </h3>
+
+            <div class="row g-3">
+
+                <div class="col-lg-8">
+
+                    <section th:replace="~{pedidos/fragmentos :: detallePedido}">
+                    </section>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <section th:replace="~{pedidos/fragmentos :: resumenPedido}">
+                    </section>
+
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+
+                <a th:href="@{/pedidos/mis-pedidos}"
+                   class="btn btn-secondary">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span th:text="#{menu.pedidos}"></span>
+
+                </a>
+
+                <a th:href="@{/postres/catalogo}"
+                   class="btn btn-pasteleria">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span th:text="#{carrito.seguirComprando}"></span>
+
+                </a>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+
+</html>

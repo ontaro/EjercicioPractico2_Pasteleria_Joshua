@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <body>
+
+        <!-- Campos del formulario de postres -->
+        <section th:fragment="camposPostre">
+
+            <div class="mb-3">
+                <label class="form-label"
+                       th:text="#{campo.nombre}"></label>
+
+                <input type="text"
+                       class="form-control"
+                       th:field="*{nombre}"
+                       maxlength="60"
+                       required/>
+
+                <div class="text-danger"
+                     th:errors="*{nombre}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label"
+                       th:text="#{campo.descripcion}"></label>
+
+                <textarea class="form-control"
+                          th:field="*{descripcion}"
+                          maxlength="200"
+                          rows="3"></textarea>
+
+                <div class="text-danger"
+                     th:errors="*{descripcion}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label"
+                       th:text="#{campo.categoria}"></label>
+
+                <select class="form-select"
+                        th:field="*{categoriaPostre.idCategoria}"
+                        required>
+
+                    <option value=""
+                            th:text="#{postre.seleccionarCategoria}">
+                    </option>
+
+                    <option th:each="categoria : ${categorias}"
+                            th:value="${categoria.idCategoria}"
+                            th:text="${categoria.nombre}">
+                    </option>
+
+                </select>
+
+                <div class="text-danger"
+                     th:errors="*{categoriaPostre}"></div>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label"
+                           th:text="#{campo.precio}"></label>
+
+                    <input type="number"
+                           class="form-control"
+                           th:field="*{precio}"
+                           min="0.01"
+                           max="99999999.99"
+                           step="0.01"
+                           required/>
+
+                    <div class="text-danger"
+                         th:errors="*{precio}"></div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label"
+                           th:text="#{campo.existencias}"></label>
+
+                    <input type="number"
+                           class="form-control"
+                           th:field="*{existencias}"
+                           min="0"
+                           step="1"
+                           required/>
+
+                    <div class="text-danger"
+                         th:errors="*{existencias}"></div>
+                </div>
+
+            </div>
+
+            <div class="form-check">
+                <input type="checkbox"
+                       class="form-check-input"
+                       th:field="*{activo}"/>
+
+                <label class="form-check-label"
+                       th:text="#{campo.activo}"></label>
+            </div>
+
+        </section>
+
+
+        <!-- Modal para agregar un postre -->
+        <section th:fragment="agregarPostre">
+
+            <button type="button"
+                    class="btn btn-pasteleria"
+                    data-bs-toggle="modal"
+                    data-bs-target="#agregarPostre">
+
+                <i class="fa-solid fa-plus"></i>
+                <span th:text="#{postre.agregar}"></span>
+
+            </button>
+
+            <div class="modal fade"
+                 id="agregarPostre"
+                 tabindex="-1"
+                 aria-hidden="true">
+
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h5 class="modal-title"
+                                th:text="#{postre.agregar}"></h5>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal">
+                            </button>
+
+                        </div>
+
+                        <form th:action="@{/postres/guardar}"
+                              th:object="${postre}"
+                              method="post">
+
+                            <div class="modal-body">
+
+                                <section th:replace="~{postres/fragmentos :: camposPostre}">
+                                </section>
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button type="button"
+                                        class="btn btn-secondary"
+                                        data-bs-dismiss="modal"
+                                        th:text="#{accion.cancelar}">
+                                </button>
+
+                                <button type="submit"
+                                        class="btn btn-pasteleria">
+
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    <span th:text="#{accion.guardar}"></span>
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Listado administrativo de postres -->
+        <section th:fragment="listadoPostres">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h4 class="mb-0"
+                        th:text="#{postre.titulo}"></h4>
+                </div>
+
+                <div class="card-body">
+
+                    <div th:if="${!postres.empty}"
+                         class="table-responsive">
+
+                        <table class="table table-striped table-hover align-middle">
+
+                            <thead class="table-pasteleria">
+
+                                <tr>
+                                    <th>#</th>
+                                    <th th:text="#{campo.nombre}"></th>
+                                    <th th:text="#{campo.categoria}"></th>
+                                    <th th:text="#{campo.descripcion}"></th>
+                                    <th th:text="#{campo.precio}"></th>
+                                    <th th:text="#{campo.existencias}"></th>
+                                    <th th:text="#{campo.activo}"></th>
+                                    <th th:text="#{campo.acciones}"></th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="postre, contador : ${postres}">
+
+                                    <td th:text="${contador.count}"></td>
+
+                                    <td th:text="${postre.nombre}"></td>
+
+                                    <td th:text="${postre.categoriaPostre.nombre}"></td>
+
+                                    <td th:text="${postre.descripcion}"></td>
+
+                                    <td th:text="'₡' + ${#numbers.formatDecimal(postre.precio, 1, 'POINT', 2, 'COMMA')}">
+                                    </td>
+
+                                    <td th:text="${postre.existencias}"></td>
+
+                                    <td>
+
+                                        <span th:if="${postre.activo}"
+                                              class="badge bg-success"
+                                              th:text="#{campo.activo}">
+                                        </span>
+
+                                        <span th:unless="${postre.activo}"
+                                              class="badge bg-secondary"
+                                              th:text="#{campo.inactivo}">
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <a th:href="@{/postres/modificar/{id}(id=${postre.idPostre})}"
+                                           class="btn btn-warning btn-sm mb-1">
+
+                                            <i class="fa-solid fa-pencil"></i>
+                                            <span th:text="#{accion.editar}"></span>
+
+                                        </a>
+
+                                        <button type="button"
+                                                class="btn btn-danger btn-sm mb-1"
+                                                data-bs-toggle="modal"
+                                                th:data-bs-target="'#eliminarPostre' + ${postre.idPostre}">
+
+                                            <i class="fa-solid fa-trash"></i>
+                                            <span th:text="#{accion.eliminar}"></span>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div th:if="${postres.empty}"
+                         class="alert alert-warning text-center"
+                         th:text="#{postre.vacio}">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div th:each="postre : ${postres}">
+
+                <section th:replace="~{postres/fragmentos :: eliminarPostre(${postre})}">
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- Modal para eliminar un postre -->
+        <section th:fragment="eliminarPostre(postre)">
+
+            <div class="modal fade"
+                 th:id="'eliminarPostre' + ${postre.idPostre}"
+                 tabindex="-1"
+                 aria-hidden="true">
+
+                <div class="modal-dialog modal-dialog-centered">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h5 class="modal-title"
+                                th:text="#{postre.eliminar}"></h5>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal">
+                            </button>
+
+                        </div>
+
+                        <div class="modal-body">
+
+                            <p th:text="#{postre.confirmar}"></p>
+
+                            <strong th:text="${postre.nombre}"></strong>
+
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal"
+                                    th:text="#{accion.cancelar}">
+                            </button>
+
+                            <form th:action="@{/postres/eliminar/{id}(id=${postre.idPostre})}"
+                                  method="post">
+
+                                <button type="submit"
+                                        class="btn btn-danger">
+
+                                    <i class="fa-solid fa-trash"></i>
+                                    <span th:text="#{accion.eliminar}"></span>
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Formulario para modificar un postre -->
+        <section th:fragment="modificarPostre">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h4 class="mb-0"
+                        th:text="${postre.idPostre == null}
+                        ? #{postre.agregar}
+                        : #{postre.editar}">
+                    </h4>
+
+                </div>
+
+                <form th:action="@{/postres/guardar}"
+                      th:object="${postre}"
+                      method="post">
+
+                    <input type="hidden"
+                           th:field="*{idPostre}"/>
+
+                    <div class="card-body">
+
+                        <section th:replace="~{postres/fragmentos :: camposPostre}">
+                        </section>
+
+                    </div>
+
+                    <div class="card-footer d-flex justify-content-between">
+
+                        <a th:href="@{/postres/listado}"
+                           class="btn btn-secondary">
+
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span th:text="#{accion.regresar}"></span>
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-pasteleria">
+
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span th:text="#{accion.guardar}"></span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- Catalogo publico de postres -->
+        <section th:fragment="catalogoPostres">
+
+            <div th:if="${postres.empty}"
+                 class="alert alert-warning text-center"
+                 th:text="#{postre.vacio}">
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+
+                <div class="col"
+                     th:each="postre : ${postres}">
+
+                    <div class="card h-100">
+
+                        <div class="card-header text-center"
+                             th:text="${postre.nombre}">
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="text-center mb-3">
+
+                                <i class="fa-solid fa-cake-candles fa-3x titulo-pasteleria">
+                                </i>
+
+                            </div>
+
+                            <p class="text-muted"
+                               th:text="${postre.categoriaPostre.nombre}">
+                            </p>
+
+                            <p th:text="${postre.descripcion}"></p>
+
+                            <h5 class="titulo-pasteleria"
+                                th:text="'₡' + ${#numbers.formatDecimal(postre.precio, 1, 'POINT', 2, 'COMMA')}">
+                            </h5>
+
+                            <p th:if="${postre.existencias > 0}">
+
+                                <span th:text="#{campo.existencias}"></span>:
+                                <span th:text="${postre.existencias}"></span>
+
+                            </p>
+
+                            <span th:if="${postre.existencias == 0}"
+                                  class="badge bg-danger"
+                                  th:text="#{postre.agotado}">
+                            </span>
+
+                        </div>
+
+                        <!-- Acciones disponibles según el usuario -->
+
+                        <div class="card-footer"
+                             sec:authorize="isAnonymous() or hasRole('CLIENTE')">
+
+                            <!-- Usuario no autenticado -->
+
+                            <div sec:authorize="isAnonymous()">
+
+                                <a th:href="@{/login}"
+                                   class="btn btn-pasteleria w-100"
+                                   th:text="#{menu.login}">
+                                </a>
+
+                            </div>
+
+                            <!-- Usuario con rol CLIENTE -->
+
+                            <div sec:authorize="hasRole('CLIENTE')">
+
+                                <form th:if="${postre.existencias > 0}"
+                                      th:action="@{/carrito/agregar}"
+                                      method="post">
+
+                                    <input type="hidden"
+                                           name="idPostre"
+                                           th:value="${postre.idPostre}"/>
+
+                                    <div class="input-group mb-2">
+
+                                        <span class="input-group-text"
+                                              th:text="#{carrito.cantidad}">
+                                        </span>
+
+                                        <input type="number"
+                                               name="cantidad"
+                                               class="form-control"
+                                               value="1"
+                                               min="1"
+                                               th:max="${postre.existencias}"
+                                               step="1"
+                                               required/>
+
+                                    </div>
+
+                                    <button type="submit"
+                                            class="btn btn-pasteleria w-100">
+
+                                        <i class="fa-solid fa-cart-plus"></i>
+
+                                        <span th:text="#{carrito.agregar}"></span>
+
+                                    </button>
+
+                                </form>
+
+                                <button th:if="${postre.existencias <= 0}"
+                                        type="button"
+                                        class="btn btn-secondary w-100"
+                                        disabled
+                                        th:text="#{postre.agotado}">
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>

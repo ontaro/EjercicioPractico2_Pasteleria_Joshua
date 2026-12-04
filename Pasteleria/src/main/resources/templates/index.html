@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+
+            <!-- Bienvenida -->
+            <section class="text-center mb-4">
+
+                <h2 class="titulo-pasteleria"
+                    th:text="#{inicio.titulo}">
+                </h2>
+
+                <p th:text="#{inicio.descripcion}"></p>
+
+            </section>
+
+            <!-- Promocion del mes -->
+            <section class="card mb-4">
+
+                <div class="card-header text-center">
+                    <h4 class="mb-0"
+                        th:text="#{inicio.promocion}">
+                    </h4>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-md-6 text-center">
+
+                            <iframe th:src="@{/img/promocion.html}"
+                                    title="Brownies artesanales"
+                                    class="imagen-promocion border-0">
+                            </iframe>
+
+                        </div>
+
+                        <div class="col-md-6 text-center">
+
+                            <h3 class="titulo-pasteleria"
+                                th:text="#{inicio.producto}">
+                            </h3>
+
+                            <p th:text="#{inicio.producto.descripcion}">
+                            </p>
+
+                            <h4 th:text="#{inicio.producto.precio}">
+                            </h4>
+
+                            <a class="btn btn-pasteleria mt-3"
+                               th:href="@{/postres/catalogo}"
+                               th:text="#{inicio.catalogo}">
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Informacion de la pasteleria -->
+            <section class="row g-3">
+
+                <!-- Horario -->
+                <div class="col-md-4">
+
+                    <div class="card h-100 text-center">
+
+                        <div class="card-header"
+                             th:text="#{inicio.horario}">
+                        </div>
+
+                        <div class="card-body">
+
+                            <i class="fa-solid fa-clock fa-2x mb-3"></i>
+
+                            <p th:text="#{inicio.horario.descripcion}">
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ubicacion -->
+                <div class="col-md-4">
+
+                    <div class="card h-100 text-center">
+
+                        <div class="card-header"
+                             th:text="#{inicio.ubicacion}">
+                        </div>
+
+                        <div class="card-body">
+
+                            <i class="fa-solid fa-location-dot fa-2x mb-3"></i>
+
+                            <p th:text="#{inicio.ubicacion.descripcion}">
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Especialidades -->
+                <div class="col-md-4">
+
+                    <div class="card h-100 text-center">
+
+                        <div class="card-header"
+                             th:text="#{inicio.especialidades}">
+                        </div>
+
+                        <div class="card-body">
+
+                            <i class="fa-solid fa-cake-candles fa-2x mb-3"></i>
+
+                            <p th:text="#{inicio.especialidades.descripcion}">
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+</html>
